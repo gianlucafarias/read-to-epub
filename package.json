@@ -1,6 +1,6 @@
 {
   "name": "read-to-epub",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Chrome extension and CLI to convert readable web articles into EPUB files.",
   "license": "MIT",
   "type": "commonjs",
