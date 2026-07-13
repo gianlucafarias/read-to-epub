@@ -1,0 +1,54 @@
+{
+  "name": "read-to-epub",
+  "version": "0.1.0",
+  "description": "Chrome extension and CLI to convert readable web articles into EPUB files.",
+  "license": "MIT",
+  "type": "commonjs",
+  "homepage": "https://github.com/gianlucafarias/read-to-epub#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gianlucafarias/read-to-epub.git"
+  },
+  "bugs": {
+    "url": "https://github.com/gianlucafarias/read-to-epub/issues"
+  },
+  "author": {
+    "name": "Gianluca Farias",
+    "url": "https://github.com/gianlucafarias"
+  },
+  "keywords": [
+    "epub",
+    "reader",
+    "readability",
+    "article",
+    "chrome-extension",
+    "cli"
+  ],
+  "files": [
+    "bin/",
+    "src/",
+    "extension/",
+    "scripts/",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "read-to-epub": "./bin/read-to-epub.js",
+    "read": "./bin/read-to-epub.js"
+  },
+  "scripts": {
+    "cli": "node ./bin/read-to-epub.js",
+    "sync:extension-core": "node ./scripts/sync-extension-core.js",
+    "package:extension": "npm run sync:extension-core && rm -f ./read-to-epub-extension.zip && zip -r ./read-to-epub-extension.zip ./extension",
+    "test": "node --check ./bin/read-to-epub.js && node --check ./src/cli/extract.js && node --check ./src/cli/images.js && node --check ./src/core/epub.js && node --check ./extension/background.js && node --check ./extension/popup.js && node --check ./extension/content-extractor.js"
+  },
+  "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "jsdom": "^26.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

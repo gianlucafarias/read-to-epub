@@ -1,0 +1,13 @@
+node_modules/
+
+# Build artifacts
+*.tgz
+read-to-epub-extension.zip
+
+# Runtime output
+*.epub
+
+# System/editor files
+.DS_Store
+.vscode/
+.idea/
